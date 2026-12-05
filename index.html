@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101820">
-<meta name="description" content="Helicopter Wars — an independent helicopter action game for Android, currently in development.">
+<meta name="description" content="Helicopter Wars — an independent helicopter action game for Android, currently in development, created by Edris Nezami.">
+<link rel="icon" type="image/png" href="icon.png">
 <title>جنگ هلیکوپترها | Helicopter Wars</title>
 <style>
 :root{--bg:#0c131a;--panel:#15212b;--gold:#f4b84a;--muted:#a9b6c1;--white:#f4f7fa;--line:#293844}
@@ -12,7 +13,7 @@
 body{margin:0;background:radial-gradient(ellipse at 80% 0%,#263a47 0,transparent 38%),var(--bg);color:var(--white);font-family:Arial,Tahoma,sans-serif;line-height:1.8}
 a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;gap:12px;align-items:center;font-weight:800}.mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#f6c45d,#9b5d16);display:grid;place-items:center;color:#18212a;font-size:25px}
+.brand{display:flex;gap:12px;align-items:center;font-weight:800}.mark{width:44px;height:44px;border-radius:13px;object-fit:cover;border:1px solid #52616b}
 .brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;direction:ltr}
 .nav{display:flex;gap:20px;color:#d6e0e7;font-size:14px}.nav a:hover{color:var(--gold)}
 select{background:#1b2a35;color:white;border:1px solid #52616b;border-radius:10px;padding:9px;max-width:155px}
@@ -28,7 +29,7 @@ select{background:#1b2a35;color:white;border:1px solid #52616b;border-radius:10p
 .progressbox{background:#15232d;border:1px solid var(--line);border-radius:18px;padding:22px}
 .progresshead{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .progress{height:12px;border-radius:20px;background:#30414d;overflow:hidden;margin-top:15px}
-.progress span{display:block;width:50%;height:100%;background:linear-gradient(90deg,#c77c22,#ffd36b);border-radius:20px}
+.progress span{display:block;width:40%;height:100%;background:linear-gradient(90deg,#c77c22,#ffd36b);border-radius:20px}
 .note{color:#aebbc4;font-size:13px;margin:12px 0 0}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .card{background:linear-gradient(145deg,#192833,#111b23);border:1px solid var(--line);border-radius:17px;padding:20px}
@@ -36,14 +37,18 @@ select{background:#1b2a35;color:white;border:1px solid #52616b;border-radius:10p
 .tag{display:inline-block;margin-top:13px;font-size:11px;color:#ffd47a;border:1px solid #705528;border-radius:20px;padding:2px 9px}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gallery img{width:100%;display:block;border-radius:16px;border:1px solid var(--line)}
 .callout{border:1px solid #72562a;background:linear-gradient(120deg,#382b19,#17232c);padding:25px;border-radius:18px}
-.callout p{color:#d0d8de;margin:5px 0 0}.footer{border-top:1px solid var(--line);padding:24px 0 35px;color:#93a2ad;font-size:13px}
+.callout p{color:#d0d8de;margin:5px 0 0}
+.creator{display:flex;align-items:center;gap:16px;background:linear-gradient(145deg,#192833,#111b23);border:1px solid var(--line);border-radius:17px;padding:20px}
+.creator img{width:64px;height:64px;border-radius:16px;object-fit:cover;border:1px solid #52616b}
+.creator h3{margin:0;font-size:19px}.creator p{margin:3px 0 0;color:#b8c4cc;font-size:14px}
+.footer{border-top:1px solid var(--line);padding:24px 0 35px;color:#93a2ad;font-size:13px}
 .footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:35px 0}.heroimg{order:-1}.nav{gap:10px;font-size:12px}.cards{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.top{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <header class="wrap top">
-<a class="brand" href="#home"><span class="mark">✦</span><span>جنگ هلیکوپترها<small>HELICOPTER WARS</small></span></a>
+<a class="brand" href="#home"><img class="mark" src="icon.png" alt="Helicopter Wars icon"><span>جنگ هلیکوپترها<small>HELICOPTER WARS</small></span></a>
 <nav class="nav"><a href="#about" data-i="navAbout">درباره بازی</a><a href="#features" data-i="navFeatures">ویژگی‌ها</a><a href="#gallery" data-i="navGallery">تصاویر</a></nav>
 <select id="language" aria-label="Select language">
 <option value="fa">فارسی</option><option value="en">English</option><option value="ps">پښتو</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="tr">Türkçe</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="zh">中文</option><option value="hi">हिन्दी</option>
@@ -57,8 +62,8 @@ select{background:#1b2a35;color:white;border:1px solid #52616b;border-radius:10p
 <div class="heroimg"><img src="gameplay.jpg" alt="Gameplay screenshot from Helicopter Wars"><div class="caption" data-i="caption">تصویر گیم‌پلی نسخه در حال توسعه</div></div>
 </section>
 <section id="about" class="section"><h2 data-i="aboutTitle">درباره بازی</h2><p class="sub" data-i="aboutSub">یک پروژه مستقل که قدم‌به‌قدم در حال ساخته‌شدن است.</p>
-<div class="progressbox"><div class="progresshead"><strong data-i="progressTitle">پیشرفت تقریبی توسعه</strong><strong style="color:#ffd36b">حدود ۵۰٪</strong></div>
-<div class="progress" role="img" aria-label="Development progress about fifty percent"><span></span></div>
+<div class="progressbox"><div class="progresshead"><strong data-i="progressTitle">پیشرفت تقریبی توسعه</strong><strong style="color:#ffd36b" data-i="progressValue">۴۰٪</strong></div>
+<div class="progress" role="img" aria-label="Development progress 40 percent"><span></span></div>
 <p class="note" data-i="progressNote">این درصد تخمینی است و ممکن است با ادامه توسعه تغییر کند. هنوز تاریخ انتشار و قیمت نهایی تعیین نشده است.</p></div></section>
 <section id="features" class="section"><h2 data-i="featuresTitle">برنامه‌های توسعه</h2><p class="sub" data-i="featuresSub">موارد زیر هدف‌های آینده پروژه‌اند و لزوماً در نسخه فعلی وجود ندارند.</p>
 <div class="cards">
@@ -71,15 +76,17 @@ select{background:#1b2a35;color:white;border:1px solid #52616b;border-radius:10p
 </div></section>
 <section id="gallery" class="section"><h2 data-i="galleryTitle">نگاهی به نسخه فعلی</h2><p class="sub" data-i="gallerySub">این تصاویر از نسخه فعلی بازی در حال توسعه گرفته شده‌اند.</p>
 <div class="gallery"><img src="gameplay.jpg" alt="Helicopter Wars gameplay screenshot — stage 2"><img src="gameplay-stage1.jpg" alt="Helicopter Wars gameplay screenshot — stage 1"></div></section>
+<section id="creator" class="section"><h2 data-i="creatorTitle">سازنده بازی</h2><p class="sub" data-i="creatorSub">اطلاعات سازنده پروژه</p>
+<div class="creator"><img src="icon.png" alt="Helicopter Wars"><div><h3>Edris Nezami</h3><p data-i="creatorRole">سازنده و توسعه‌دهنده مستقل بازی Helicopter Wars</p></div></div></section>
 <section class="section"><div class="callout"><h2 data-i="newsTitle">به‌زودی خبرهای تازه</h2><p data-i="newsText">این پروژه هنوز آماده دانلود یا خرید نیست. اطلاعات مربوط به نسخه آزمایشی، انتشار و قیمت پس از قطعی‌شدن در همین صفحه اعلام خواهد شد.</p></div></section>
 </main>
-<footer class="footer"><div class="wrap"><span>© <span data-i="brand">جنگ هلیکوپترها | HELICOPTER WARS</span></span><span data-i="footer">صفحه معرفی رسمی پروژه — نسخه در حال توسعه</span></div></footer>
+<footer class="footer"><div class="wrap"><span>© <span data-i="brand">جنگ هلیکوپترها | HELICOPTER WARS</span></span><span data-i="footer">سازنده: Edris Nezami — صفحه معرفی رسمی پروژه</span></div></footer>
 <script>
 const base={
 navAbout:'About',navFeatures:'Features',navGallery:'Screenshots',status:'Currently in development',headline:'The sky is your battlefield',
 lead:'Helicopter Wars is an action helicopter game for Android. It is still in development; this website introduces the project and shares its progress.',
 btnGallery:'View gameplay',btnFeatures:'Development plans',caption:'Gameplay from the current development build',
-aboutTitle:'About the game',aboutSub:'An independent project being built step by step.',progressTitle:'Estimated development progress',
+aboutTitle:'About the game',aboutSub:'An independent project being built step by step.',progressTitle:'Estimated development progress',progressValue:'40%',
 progressNote:'This is an estimate and may change as development continues. No release date or final price has been set.',
 featuresTitle:'Development roadmap',featuresSub:'These are future goals and may not be available in the current build.',
 f1t:'More helicopters',f1p:'Add varied models and options to select and upgrade them.',
@@ -89,30 +96,32 @@ f4t:'Improved graphics',f4p:'Improve visual effects, animations and flight feel.
 f5t:'Upgrades and progression',f5p:'Plan a progression system and unlockable features.',
 f6t:'Gameplay improvements',f6p:'Review controls, game balance and the overall player experience.',
 planned:'Planned',galleryTitle:'Current build',gallerySub:'These screenshots are from the game in development.',
+creatorTitle:'Game developer',creatorSub:'Project creator information',creatorRole:'Independent creator and developer of Helicopter Wars',
 newsTitle:'More news coming soon',newsText:'The project is not yet ready to download or purchase. Beta, release and pricing details will be announced here when confirmed.',
-brand:'HELICOPTER WARS',footer:'Official project page — in development'
+brand:'HELICOPTER WARS',footer:'Developer: Edris Nezami — Official project page'
 };
 const fa={dir:'rtl',navAbout:'درباره بازی',navFeatures:'ویژگی‌ها',navGallery:'تصاویر',status:'بازی در حال توسعه است',headline:'آسمان، میدان نبرد توست',
 lead:'«جنگ هلیکوپترها» یک بازی اکشن هلیکوپتری برای اندروید است. بازی هنوز تکمیل نشده و این صفحه برای معرفی پروژه و نمایش روند پیشرفت آن ساخته شده است.',
 btnGallery:'دیدن تصویر بازی',btnFeatures:'برنامه‌های توسعه',caption:'تصویر گیم‌پلی نسخه در حال توسعه',aboutTitle:'درباره بازی',aboutSub:'یک پروژه مستقل که قدم‌به‌قدم در حال ساخته‌شدن است.',
-progressTitle:'پیشرفت تقریبی توسعه',progressNote:'این درصد تخمینی است و ممکن است با ادامه توسعه تغییر کند. هنوز تاریخ انتشار و قیمت نهایی تعیین نشده است.',
+progressTitle:'پیشرفت تقریبی توسعه',progressValue:'۴۰٪',progressNote:'این درصد تخمینی است و ممکن است با ادامه توسعه تغییر کند. هنوز تاریخ انتشار و قیمت نهایی تعیین نشده است.',
 featuresTitle:'برنامه‌های توسعه',featuresSub:'موارد زیر هدف‌های آینده پروژه‌اند و لزوماً در نسخه فعلی وجود ندارند.',
 f1t:'هلیکوپترهای بیشتر',f1p:'افزودن مدل‌های متنوع و امکان انتخاب و ارتقای آن‌ها.',f2t:'مراحل و نقشه‌های تازه',f2p:'گسترش محیط‌ها و اضافه‌کردن چالش‌ها و مرحله‌های جدید.',
 f3t:'بازی دونفره آفلاین',f3p:'بررسی و توسعه امکان بازی با دو تلفن، بدون نیاز به اینترنت.',f4t:'بهبود گرافیک',f4p:'بهبود جلوه‌های بصری، انیمیشن‌ها و حس پرواز.',
 f5t:'ارتقا و پیشرفت',f5p:'برنامه‌ریزی برای سیستم پیشرفت و بازکردن امکانات تازه.',f6t:'بهبود گیم‌پلی',f6p:'بازبینی کنترل‌ها، تعادل بازی و تجربه کلی بازیکن.',
 planned:'در برنامه توسعه',galleryTitle:'نگاهی به نسخه فعلی',gallerySub:'این تصاویر از نسخه فعلی بازی در حال توسعه گرفته شده‌اند.',
+creatorTitle:'سازنده بازی',creatorSub:'اطلاعات سازنده پروژه',creatorRole:'سازنده و توسعه‌دهنده مستقل بازی Helicopter Wars',
 newsTitle:'به‌زودی خبرهای تازه',newsText:'این پروژه هنوز آماده دانلود یا خرید نیست. اطلاعات مربوط به نسخه آزمایشی، انتشار و قیمت پس از قطعی‌شدن در همین صفحه اعلام خواهد شد.',
-brand:'جنگ هلیکوپترها | HELICOPTER WARS',footer:'صفحه معرفی رسمی پروژه — نسخه در حال توسعه'};
-const ps={...base,dir:'rtl',navAbout:'د لوبې په اړه',navFeatures:'ځانګړنې',navGallery:'انځورونه',status:'لوبه د جوړېدو په حال کې ده',headline:'اسمان ستا د جګړې ډګر دی',btnGallery:'د لوبې انځور وګورئ',btnFeatures:'د پرمختګ پلان',aboutTitle:'د لوبې په اړه',featuresTitle:'د پرمختګ پلان',planned:'په پلان کې',galleryTitle:'اوسنۍ نسخه'};
-const languages={fa,en:{...base,dir:'ltr'},ps,ar:{...base,dir:'rtl',navAbout:'عن اللعبة',navFeatures:'المميزات',navGallery:'الصور',status:'اللعبة قيد التطوير',headline:'السماء ساحة معركتك',btnGallery:'عرض صور اللعبة',btnFeatures:'خطة التطوير',aboutTitle:'عن اللعبة',featuresTitle:'خطة التطوير',planned:'ضمن الخطة',galleryTitle:'النسخة الحالية'},
-ur:{...base,dir:'rtl',navAbout:'گیم کے بارے میں',navFeatures:'خصوصیات',navGallery:'تصاویر',status:'گیم زیرِ تیاری ہے',headline:'آسمان تمہارا میدانِ جنگ ہے',btnGallery:'گیم پلے دیکھیں',btnFeatures:'ترقی کا منصوبہ'},
-tr:{...base,dir:'ltr',navAbout:'Oyun hakkında',navFeatures:'Özellikler',navGallery:'Ekran görüntüleri',status:'Geliştirme aşamasında',headline:'Gökyüzü senin savaş alanın',btnGallery:'Oynanışı gör',btnFeatures:'Geliştirme planı'},
-fr:{...base,dir:'ltr',navAbout:'À propos',navFeatures:'Fonctionnalités',navGallery:'Images',status:'En cours de développement',headline:'Le ciel est ton champ de bataille',btnGallery:'Voir le jeu',btnFeatures:'Plan de développement'},
-es:{...base,dir:'ltr',navAbout:'Acerca del juego',navFeatures:'Características',navGallery:'Imágenes',status:'En desarrollo',headline:'El cielo es tu campo de batalla',btnGallery:'Ver partida',btnFeatures:'Plan de desarrollo'},
-de:{...base,dir:'ltr',navAbout:'Über das Spiel',navFeatures:'Funktionen',navGallery:'Bilder',status:'In Entwicklung',headline:'Der Himmel ist dein Schlachtfeld',btnGallery:'Gameplay ansehen',btnFeatures:'Entwicklungsplan'},
-ru:{...base,dir:'ltr',navAbout:'Об игре',navFeatures:'Особенности',navGallery:'Скриншоты',status:'В разработке',headline:'Небо — твоё поле боя',btnGallery:'Посмотреть игру',btnFeatures:'План разработки'},
-zh:{...base,dir:'ltr',navAbout:'关于游戏',navFeatures:'游戏特色',navGallery:'游戏截图',status:'开发中',headline:'天空就是你的战场',btnGallery:'查看游戏画面',btnFeatures:'开发计划'},
-hi:{...base,dir:'ltr',navAbout:'गेम के बारे में',navFeatures:'विशेषताएँ',navGallery:'स्क्रीनशॉट',status:'विकास जारी है',headline:'आसमान तुम्हारा युद्धक्षेत्र है',btnGallery:'गेमप्ले देखें',btnFeatures:'विकास योजना'}};
+brand:'جنگ هلیکوپترها | HELICOPTER WARS',footer:'سازنده: Edris Nezami — صفحه معرفی رسمی پروژه'};
+const ps={...base,dir:'rtl',navAbout:'د لوبې په اړه',navFeatures:'ځانګړنې',navGallery:'انځورونه',status:'لوبه د جوړېدو په حال کې ده',headline:'اسمان ستا د جګړې ډګر دی',btnGallery:'د لوبې انځور وګورئ',btnFeatures:'د پرمختګ پلان',aboutTitle:'د لوبې په اړه',featuresTitle:'د پرمختګ پلان',planned:'په پلان کې',galleryTitle:'اوسنۍ نسخه',creatorTitle:'د لوبې جوړوونکی',creatorSub:'د پروژې د جوړوونکي معلومات',creatorRole:'د Helicopter Wars خپلواک جوړوونکی او پراختیاکوونکی',progressValue:'۴۰٪',footer:'جوړوونکی: Edris Nezami'};
+const languages={fa,en:{...base,dir:'ltr'},ps,ar:{...base,dir:'rtl',navAbout:'عن اللعبة',navFeatures:'المميزات',navGallery:'الصور',status:'اللعبة قيد التطوير',headline:'السماء ساحة معركتك',btnGallery:'عرض صور اللعبة',btnFeatures:'خطة التطوير',aboutTitle:'عن اللعبة',featuresTitle:'خطة التطوير',planned:'ضمن الخطة',galleryTitle:'النسخة الحالية',creatorTitle:'مطوّر اللعبة',creatorSub:'معلومات منشئ المشروع',creatorRole:'منشئ ومطوّر مستقل للعبة Helicopter Wars',progressValue:'٤٠٪',footer:'المطوّر: Edris Nezami'},
+ur:{...base,dir:'rtl',navAbout:'گیم کے بارے میں',navFeatures:'خصوصیات',navGallery:'تصاویر',status:'گیم زیرِ تیاری ہے',headline:'آسمان تمہارا میدانِ جنگ ہے',btnGallery:'گیم پلے دیکھیں',btnFeatures:'ترقی کا منصوبہ',creatorTitle:'گیم بنانے والا',creatorSub:'پروجیکٹ کے خالق کی معلومات',creatorRole:'Helicopter Wars کا آزاد تخلیق کار اور ڈویلپر',progressValue:'۴۰٪'},
+tr:{...base,dir:'ltr',navAbout:'Oyun hakkında',navFeatures:'Özellikler',navGallery:'Ekran görüntüleri',status:'Geliştirme aşamasında',headline:'Gökyüzü senin savaş alanın',btnGallery:'Oynanışı gör',btnFeatures:'Geliştirme planı',creatorTitle:'Oyun geliştiricisi',creatorSub:'Proje oluşturucusu bilgileri',creatorRole:'Helicopter Wars bağımsız geliştiricisi',progressValue:'%40'},
+fr:{...base,dir:'ltr',navAbout:'À propos',navFeatures:'Fonctionnalités',navGallery:'Images',status:'En cours de développement',headline:'Le ciel est ton champ de bataille',btnGallery:'Voir le jeu',btnFeatures:'Plan de développement',creatorTitle:'Développeur du jeu',creatorSub:'Informations sur le créateur',creatorRole:'Créateur et développeur indépendant de Helicopter Wars',progressValue:'40 %'},
+es:{...base,dir:'ltr',navAbout:'Acerca del juego',navFeatures:'Características',navGallery:'Imágenes',status:'En desarrollo',headline:'El cielo es tu campo de batalla',btnGallery:'Ver partida',btnFeatures:'Plan de desarrollo',creatorTitle:'Desarrollador del juego',creatorSub:'Información del creador',creatorRole:'Creador y desarrollador independiente de Helicopter Wars',progressValue:'40 %'},
+de:{...base,dir:'ltr',navAbout:'Über das Spiel',navFeatures:'Funktionen',navGallery:'Bilder',status:'In Entwicklung',headline:'Der Himmel ist dein Schlachtfeld',btnGallery:'Gameplay ansehen',btnFeatures:'Entwicklungsplan',creatorTitle:'Spieleentwickler',creatorSub:'Informationen zum Projektentwickler',creatorRole:'Unabhängiger Entwickler von Helicopter Wars',progressValue:'40 %'},
+ru:{...base,dir:'ltr',navAbout:'Об игре',navFeatures:'Особенности',navGallery:'Скриншоты',status:'В разработке',headline:'Небо — твоё поле боя',btnGallery:'Посмотреть игру',btnFeatures:'План разработки',creatorTitle:'Разработчик игры',creatorSub:'Информация о создателе проекта',creatorRole:'Независимый создатель и разработчик Helicopter Wars',progressValue:'40%'},
+zh:{...base,dir:'ltr',navAbout:'关于游戏',navFeatures:'游戏特色',navGallery:'游戏截图',status:'开发中',headline:'天空就是你的战场',btnGallery:'查看游戏画面',btnFeatures:'开发计划',creatorTitle:'游戏开发者',creatorSub:'项目创建者信息',creatorRole:'Helicopter Wars 的独立创作者和开发者',progressValue:'40%'},
+hi:{...base,dir:'ltr',navAbout:'गेम के बारे में',navFeatures:'विशेषताएँ',navGallery:'स्क्रीनशॉट',status:'विकास जारी है',headline:'आसमान तुम्हारा युद्धक्षेत्र है',btnGallery:'गेमप्ले देखें',btnFeatures:'विकास योजना',creatorTitle:'गेम डेवलपर',creatorSub:'प्रोजेक्ट निर्माता की जानकारी',creatorRole:'Helicopter Wars के स्वतंत्र निर्माता और डेवलपर',progressValue:'40%'}};
 function setLanguage(lang){
 const t=languages[lang]||languages.en;
 document.documentElement.lang=lang;document.documentElement.dir=t.dir||'ltr';
