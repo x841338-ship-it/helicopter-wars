@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1118">
+<meta name="description" content="جنگ هلیکوپترها | Helicopter Wars — بازی اکشن مستقل اندروید، ساختهٔ Edris Nezami.">
+<link rel="icon" type="image/png" sizes="48x48" href="./icon.png">
+<link rel="shortcut icon" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="جنگ هلیکوپترها | Helicopter Wars">
+<meta property="og:description" content="یک بازی اکشن هلیکوپتری مستقل برای اندروید؛ در حال توسعه توسط Edris Nezami.">
+<meta property="og:image" content="https://x841338-ship-it.github.io/helicopter-wars/icon.png">
+<meta property="og:url" content="https://x841338-ship-it.github.io/helicopter-wars/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="جنگ هلیکوپترها | Helicopter Wars">
+<meta name="twitter:image" content="https://x841338-ship-it.github.io/helicopter-wars/gameplay.jpg">
+<title>جنگ هلیکوپترها | Helicopter Wars</title>
+<style>
+:root{color-scheme:dark;--bg:#080e14;--panel:#111c27;--panel2:#172532;--gold:#f4bd55;--gold2:#ffdc91;--text:#f4f7fa;--muted:#a9b7c3;--line:#293947;--green:#79d6a1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(ellipse at 78% -10%,#263e4d 0,transparent 38%),radial-gradient(ellipse at 5% 40%,#152838 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.85}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+.wrap{width:min(1140px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#09121beF;backdrop-filter:blur(16px);border-bottom:1px solid #263642}
+.top{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900}
+.mark{width:46px;height:46px;border-radius:14px;object-fit:cover;border:1px solid #60717e}
+.brand small{display:block;direction:ltr;letter-spacing:2px;color:var(--muted);font-size:10px}
+.nav{display:flex;align-items:center;gap:22px;color:#d4dfe7;font-size:13px}
+.nav a:hover{color:var(--gold)}
+select{background:#152430;color:#fff;border:1px solid #405361;border-radius:12px;padding:9px 12px;max-width:145px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding:66px 0 56px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #73572d;background:#4c371c66;color:var(--gold2);padding:5px 13px;border-radius:30px;font-size:12px}
+.pulse{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 13px #79d6a1}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.25;margin:20px 0 8px;letter-spacing:-1px}
+.en{direction:ltr;text-align:right;color:var(--gold);font-weight:900;letter-spacing:4px;font-size:17px}
+.lead{color:#c0ccd5;font-size:16px;max-width:550px;margin:18px 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 19px;border:1px solid #3b4c59;border-radius:13px;background:#172632;font-weight:800;font-size:14px;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--gold)}
+.btn.primary{background:linear-gradient(135deg,#ffdc91,#d99532);border:0;color:#17202a;box-shadow:0 9px 26px #d9953233}
+.heroimg{position:relative;border:1px solid #526574;border-radius:25px;overflow:hidden;background:#15212b;box-shadow:0 28px 75px #0009}
+.heroimg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07101988,transparent 35%)}
+.heroimg img{display:block;width:100%;height:auto;min-height:240px;object-fit:cover}
+.caption{position:absolute;z-index:1;bottom:10px;right:16px;color:#eef3f6;font-size:12px}
+.section{padding:42px 0}
+.section-head{margin-bottom:22px}
+.kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:27px;line-height:1.4;margin:4px 0}
+.sub{color:var(--muted);margin:0;max-width:760px;font-size:14px}
+.progressbox,.card,.creator,.contactbox,.callout{background:linear-gradient(145deg,#172633,#101a23);border:1px solid var(--line);border-radius:20px}
+.progressbox{padding:24px}
+.progresshead{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.progressvalue{color:var(--gold2);font-weight:900;font-size:20px}
+.progress{height:13px;background:#30414d;border-radius:30px;overflow:hidden;margin-top:15px}
+.progress span{display:block;width:40%;height:100%;border-radius:30px;background:linear-gradient(90deg,#c77c22,#ffe09a);box-shadow:0 0 20px #f4bd5570}
+.note{font-size:12px;color:#9eacb7;margin:12px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{padding:21px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#78603a}
+.ico{font-size:27px}
+.card h3{font-size:17px;margin:7px 0 3px}
+.card p{font-size:13px;color:#b8c5ce;margin:0}
+.tag{display:inline-block;margin-top:14px;border:1px solid #705528;color:#ffda8b;border-radius:20px;padding:2px 10px;font-size:10px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.shot{margin:0;background:#111c27;border:1px solid var(--line);border-radius:19px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:10px 14px;color:var(--muted);font-size:12px}
+.callout{padding:25px;background:linear-gradient(120deg,#382b19,#17232c);border-color:#72562a}
+.callout p{color:#d0d8de;margin:5px 0 0}
+.download-row{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.download-copy{max-width:680px}
+.download-icon{font-size:38px}
+.creator{display:flex;align-items:center;gap:16px;padding:21px}
+.creator img{width:68px;height:68px;border-radius:17px;object-fit:cover;border:1px solid #52616b}
+.creator h3{margin:0;font-size:19px}
+.creator p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.contactbox{padding:22px}
+.email{display:inline-block;color:var(--gold2);font-weight:900;direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
+.footer{border-top:1px solid var(--line);margin-top:35px;padding:25px 0 35px;color:#91a1ad;font-size:12px}
+.footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding:38px 0}.heroimg{order:-1}.nav{gap:10px;font-size:11px}.cards{grid-template-columns:repeat(2,1fr)}.top{flex-wrap:wrap;padding:12px 0}.gallery{grid-template-columns:1fr}}
+@media(max-width:520px){.nav{order:3;width:100%;justify-content:space-between;padding:0 0 10px}.top{gap:10px}.cards{grid-template-columns:1fr}.hero{gap:25px}.progressbox{padding:17px}.section{padding:31px 0}h2{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#home"><img class="mark" src="./icon.png" alt="آیکون جنگ هلیکوپترها"><span>جنگ هلیکوپترها<small>HELICOPTER WARS</small></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about" data-i="navAbout">درباره بازی</a><a href="#features" data-i="navFeatures">ویژگی‌ها</a><a href="#gallery" data-i="navGallery">تصاویر</a><a href="#download" data-i="navDownload">دانلود</a>
+    </nav>
+    <select id="language" aria-label="زبان سایت">
+      <option value="fa">فارسی</option><option value="en">English</option><option value="ps">پښتو</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="tr">Türkçe</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="zh">中文</option><option value="hi">हिन्दी</option>
+    </select>
+  </div>
+</header>
+<main id="home" class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow"><i class="pulse"></i><span data-i="status">بازی در حال توسعه است</span></span>
+      <h1 data-i="headline">آسمان، میدان نبرد توست</h1><div class="en">HELICOPTER WARS</div>
+      <p class="lead" data-i="lead">«جنگ هلیکوپترها» یک بازی اکشن هلیکوپتری برای اندروید است. این پروژه مستقل با هدف ساخت تجربه‌ای هیجان‌انگیز در حال توسعه است.</p>
+      <div class="actions"><a class="btn primary" href="#gallery" data-i="btnGallery">مشاهده تصاویر بازی</a><a class="btn" href="#download" data-i="btnDownload">دریافت بازی</a></div>
+    </div>
+    <div class="heroimg"><img src="./gameplay.jpg" alt="تصویر گیم‌پلی بازی Helicopter Wars"><div class="caption" data-i="caption">نمایی از نسخه در حال توسعه</div></div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="section-head"><span class="kicker">THE PROJECT</span><h2 data-i="aboutTitle">درباره بازی</h2><p class="sub" data-i="aboutSub">یک پروژه مستقل که قدم‌به‌قدم در حال ساخته‌شدن است.</p></div>
+    <div class="progressbox"><div class="progresshead"><strong data-i="progressTitle">پیشرفت تقریبی توسعه</strong><span class="progressvalue" data-i="progressValue">۴۰٪</span></div><div class="progress" role="img" aria-label="Development progress 40 percent"><span></span></div><p class="note" data-i="progressNote">این درصد تخمینی است و ممکن است با ادامه توسعه تغییر کند. تاریخ انتشار نهایی هنوز مشخص نشده است.</p></div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="section-head"><span class="kicker">ROADMAP</span><h2 data-i="featuresTitle">مسیر توسعه بازی</h2><p class="sub" data-i="featuresSub">این موارد هدف‌های آینده پروژه‌اند و ممکن است هنوز در نسخه فعلی وجود نداشته باشند.</p></div>
+    <div class="cards">
+      <article class="card"><div class="ico">🚁</div><h3 data-i="f1t">هلیکوپترهای بیشتر</h3><p data-i="f1p">افزودن مدل‌های متنوع و امکان انتخاب و ارتقای آن‌ها.</p><span class="tag" data-i="planned">در برنامه توسعه</span></article>
+      <article class="card"><div class="ico">🗺️</div><h3 data-i="f2t">مراحل و نقشه‌های تازه</h3><p data-i="f2p">گسترش محیط‌ها و اضافه‌کردن چالش‌ها و مرحله‌های جدید.</p><span class="tag" data-i="planned">در برنامه توسعه</span></article>
+      <article class="card"><div class="ico">📱</div><h3 data-i="f3t">بازی دونفره آفلاین</h3><p data-i="f3p">بررسی امکان بازی با دو تلفن، بدون نیاز به اینترنت.</p><span class="tag" data-i="planned">در برنامه توسعه</span></article>
+      <article class="card"><div class="ico">✨</div><h3 data-i="f4t">بهبود گرافیک</h3><p data-i="f4p">بهبود جلوه‌های بصری، انیمیشن‌ها و حس پرواز.</p><span class="tag" data-i="planned">در برنامه توسعه</span></article>
+      <article class="card"><div class="ico">🛠️</div><h3 data-i="f5t">ارتقا و پیشرفت</h3><p data-i="f5p">برنامه‌ریزی برای سیستم پیشرفت و بازکردن امکانات تازه.</p><span class="tag" data-i="planned">در برنامه توسعه</span></article>
+      <article class="card"><div class="ico">🎮</div><h3 data-i="f6t">بهبود گیم‌پلی</h3><p data-i="f6p">بازبینی کنترل‌ها، تعادل بازی و تجربه کلی بازیکن.</p><span class="tag" data-i="planned">در برنامه توسعه</span></article>
+    </div>
+  </section>
+
+  <section id="gallery" class="section">
+    <div class="section-head"><span class="kicker">GALLERY</span><h2 data-i="galleryTitle">تصاویر بازی</h2><p class="sub" data-i="gallerySub">نگاهی به بخش‌هایی از نسخه فعلی بازی در حال توسعه.</p></div>
+    <div class="gallery"><figure class="shot"><img src="./gameplay.jpg" alt="Helicopter Wars gameplay screenshot — stage 2"><figcaption data-i="shot2">تصویر گیم‌پلی — مرحله دوم</figcaption></figure><figure class="shot"><img src="./gameplay-stage1.jpg" alt="Helicopter Wars gameplay screenshot — stage 1"><figcaption data-i="shot1">تصویر گیم‌پلی — مرحله اول</figcaption></figure></div>
+  </section>
+
+  <section id="download" class="section">
+    <div class="section-head"><span class="kicker">ANDROID VERSION</span><h2 data-i="downloadTitle">دانلود بازی</h2><p class="sub" data-i="downloadSub">نسخه اندروید بازی را از این بخش دریافت کنید.</p></div>
+    <div class="callout download-row"><div class="download-copy"><div class="download-icon">📲</div><h2 data-i="apkTitle">نسخه اندروید</h2><p data-i="apkText">برای دریافت نسخه موجود بازی، دکمه دانلود را انتخاب کنید. نسخه بازی همچنان در حال توسعه است.</p><p class="note" data-i="apkNote">پیش از نصب، مطمئن شوید فایل را از همین وب‌سایت دریافت کرده‌اید.</p></div><div class="actions"><a class="btn primary" href="./Helicopter-Wars.apk" download data-i="apkButton">⬇ دانلود بازی</a></div></div>
+  </section>
+
+  <section id="creator" class="section">
+    <div class="section-head"><span class="kicker">DEVELOPER</span><h2 data-i="creatorTitle">سازنده بازی</h2></div>
+    <div class="creator"><img src="./icon.png" alt="Helicopter Wars logo"><div><h3>Edris Nezami</h3><p data-i="creatorRole">سازنده و توسعه‌دهنده مستقل بازی Helicopter Wars</p></div></div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="section-head"><span class="kicker">GET IN TOUCH</span><h2 data-i="contactTitle">پیشنهادها و تماس</h2><p class="sub" data-i="contactSub">برای ارسال پیشنهاد، گزارش مشکل یا پرسش درباره بازی با ما در تماس شوید.</p></div>
+    <div class="contactbox"><p data-i="contactLabel">ایمیل تماس:</p><a class="email" href="mailto:x841338@gmail.com?subject=Helicopter%20Wars%20Feedback">x841338@gmail.com</a><div class="actions"><a class="btn primary" href="mailto:x841338@gmail.com?subject=Helicopter%20Wars%20Feedback" data-i="emailButton">ارسال ایمیل</a></div></div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><span>© <span data-i="brand">جنگ هلیکوپترها | HELICOPTER WARS</span></span><span data-i="footer">ساخته‌شده توسط Edris Nezami</span></div></footer>
+
+<script>
+const common={
+navAbout:"About",navFeatures:"Roadmap",navGallery:"Gallery",navDownload:"Download",status:"Currently in development",headline:"The sky is your battlefield",
+lead:"Helicopter Wars is an independent action helicopter game for Android. The project is being developed to create an exciting flying experience.",
+btnGallery:"View screenshots",btnDownload:"Get the game",caption:"A look at the game in development",
+aboutTitle:"About the game",aboutSub:"An independent project being built step by step.",progressTitle:"Estimated development progress",progressValue:"40%",
+progressNote:"This percentage is an estimate and may change as development continues. The final release date has not been announced.",
+featuresTitle:"Development roadmap",featuresSub:"These are future goals and may not be available in the current version.",
+f1t:"More helicopters",f1p:"Add varied helicopter models and options to select and upgrade them.",f2t:"New levels and maps",f2p:"Expand environments and add new challenges and stages.",
+f3t:"Offline two-phone play",f3p:"Explore the possibility of playing between two phones without internet.",f4t:"Improved graphics",f4p:"Improve visual effects, animations and the feeling of flight.",
+f5t:"Upgrades and progression",f5p:"Plan a progression system and unlockable features.",f6t:"Gameplay improvements",f6p:"Review controls, game balance and the overall player experience.",
+planned:"Planned",galleryTitle:"Game screenshots",gallerySub:"A look at parts of the current version in development.",shot2:"Gameplay screenshot — Stage 2",shot1:"Gameplay screenshot — Stage 1",
+downloadTitle:"Download the game",downloadSub:"Get the Android version of the game from this section.",apkTitle:"Android version",apkText:"Select the download button to get the available version. The game is still in development.",apkNote:"Before installing, make sure you downloaded the file from this website.",apkButton:"⬇ Download game",
+creatorTitle:"Game developer",creatorRole:"Independent creator and developer of Helicopter Wars",contactTitle:"Suggestions and contact",contactSub:"Contact us to send suggestions, report an issue or ask a question about the game.",contactLabel:"Contact email:",emailButton:"Send an email",
+brand:"HELICOPTER WARS",footer:"Created by Edris Nezami"
+};
+const fa={...common,dir:"rtl",navAbout:"درباره بازی",navFeatures:"برنامه توسعه",navGallery:"تصاویر",navDownload:"دانلود",status:"بازی در حال توسعه است",headline:"آسمان، میدان نبرد توست",
+lead:"«جنگ هلیکوپترها» یک بازی اکشن هلیکوپتری برای اندروید است. این پروژه مستقل با هدف ساخت تجربه‌ای هیجان‌انگیز در حال توسعه است.",
+btnGallery:"مشاهده تصاویر بازی",btnDownload:"دریافت بازی",caption:"نمایی از نسخه در حال توسعه",aboutTitle:"درباره بازی",aboutSub:"یک پروژه مستقل که قدم‌به‌قدم در حال ساخته‌شدن است.",
+progressTitle:"پیشرفت تقریبی توسعه",progressValue:"۴۰٪",progressNote:"این درصد تخمینی است و ممکن است با ادامه توسعه تغییر کند. تاریخ انتشار نهایی هنوز مشخص نشده است.",
+featuresTitle:"مسیر توسعه بازی",featuresSub:"این موارد هدف‌های آینده پروژه‌اند و ممکن است هنوز در نسخه فعلی وجود نداشته باشند.",
+f1t:"هلیکوپترهای بیشتر",f1p:"افزودن مدل‌های متنوع و امکان انتخاب و ارتقای آن‌ها.",f2t:"مراحل و نقشه‌های تازه",f2p:"گسترش محیط‌ها و اضافه‌کردن چالش‌ها و مرحله‌های جدید.",
+f3t:"بازی دونفره آفلاین",f3p:"بررسی امکان بازی با دو تلفن، بدون نیاز به اینترنت.",f4t:"بهبود گرافیک",f4p:"بهبود جلوه‌های بصری، انیمیشن‌ها و حس پرواز.",
+f5t:"ارتقا و پیشرفت",f5p:"برنامه‌ریزی برای سیستم پیشرفت و بازکردن امکانات تازه.",f6t:"بهبود گیم‌پلی",f6p:"بازبینی کنترل‌ها، تعادل بازی و تجربه کلی بازیکن.",
+planned:"در برنامه توسعه",galleryTitle:"تصاویر بازی",gallerySub:"نگاهی به بخش‌هایی از نسخه فعلی بازی در حال توسعه.",shot2:"تصویر گیم‌پلی — مرحله دوم",shot1:"تصویر گیم‌پلی — مرحله اول",
+downloadTitle:"دانلود بازی",downloadSub:"نسخه اندروید بازی را از این بخش دریافت کنید.",apkTitle:"نسخه اندروید",apkText:"برای دریافت نسخه موجود بازی، دکمه دانلود را انتخاب کنید. نسخه بازی همچنان در حال توسعه است.",apkNote:"پیش از نصب، مطمئن شوید فایل را از همین وب‌سایت دریافت کرده‌اید.",apkButton:"⬇ دانلود بازی",
+creatorTitle:"سازنده بازی",creatorRole:"سازنده و توسعه‌دهنده مستقل بازی Helicopter Wars",contactTitle:"پیشنهادها و تماس",contactSub:"برای ارسال پیشنهاد، گزارش مشکل یا پرسش درباره بازی با ما در تماس شوید.",contactLabel:"ایمیل تماس:",emailButton:"ارسال ایمیل",
+brand:"جنگ هلیکوپترها | HELICOPTER WARS",footer:"ساخته‌شده توسط Edris Nezami"};
+const ps={...common,dir:"rtl",navAbout:"د لوبې په اړه",navFeatures:"د پرمختګ پلان",navGallery:"انځورونه",navDownload:"ډاونلوډ",status:"لوبه د جوړېدو په حال کې ده",headline:"اسمان ستا د جګړې ډګر دی",btnGallery:"د لوبې انځورونه وګورئ",btnDownload:"لوبه ترلاسه کړئ",aboutTitle:"د لوبې په اړه",aboutSub:"یوه خپلواکه پروژه چې ګام په ګام جوړېږي.",progressTitle:"د پرمختګ اټکلي کچه",progressValue:"۴۰٪",featuresTitle:"د پرمختګ پلان",planned:"په پلان کې",galleryTitle:"د لوبې انځورونه",downloadTitle:"لوبه ډاونلوډ کړئ",apkTitle:"د Android نسخه",apkButton:"⬇ لوبه ډاونلوډ کړئ",creatorTitle:"د لوبې جوړوونکی",creatorRole:"د Helicopter Wars خپلواک جوړوونکی",contactTitle:"وړاندیزونه او اړیکه",contactLabel:"د اړیکې برېښنالیک:",emailButton:"برېښنالیک واستوئ",footer:"جوړوونکی: Edris Nezami"};
+const ar={...common,dir:"rtl",navAbout:"عن اللعبة",navFeatures:"خطة التطوير",navGallery:"الصور",navDownload:"تنزيل",status:"اللعبة قيد التطوير",headline:"السماء ساحة معركتك",btnGallery:"عرض صور اللعبة",btnDownload:"احصل على اللعبة",aboutTitle:"عن اللعبة",aboutSub:"مشروع مستقل يتم تطويره خطوة بخطوة.",progressTitle:"نسبة التطوير التقديرية",progressValue:"٤٠٪",featuresTitle:"خطة التطوير",planned:"مخطط له",galleryTitle:"صور اللعبة",downloadTitle:"تنزيل اللعبة",apkTitle:"نسخة Android",apkButton:"⬇ تنزيل اللعبة",creatorTitle:"مطوّر اللعبة",contactTitle:"الاقتراحات والتواصل",contactLabel:"بريد التواصل:",emailButton:"إرسال بريد إلكتروني"};
+const ur={...common,dir:"rtl",navAbout:"گیم کے بارے میں",navFeatures:"ترقی کا منصوبہ",navGallery:"تصاویر",navDownload:"ڈاؤن لوڈ",status:"گیم زیرِ تیاری ہے",headline:"آسمان تمہارا میدانِ جنگ ہے",btnGallery:"گیم کی تصاویر دیکھیں",btnDownload:"گیم حاصل کریں",aboutTitle:"گیم کے بارے میں",progressTitle:"ترقی کی اندازاً شرح",progressValue:"۴۰٪",featuresTitle:"ترقی کا منصوبہ",planned:"منصوبے میں شامل",galleryTitle:"گیم کی تصاویر",downloadTitle:"گیم ڈاؤن لوڈ کریں",apkTitle:"Android ورژن",apkButton:"⬇ گیم ڈاؤن لوڈ کریں",creatorTitle:"گیم بنانے والا",contactTitle:"تجاویز اور رابطہ",contactLabel:"رابطے کا ای میل:",emailButton:"ای میل بھیجیں"};
+const tr={...common,dir:"ltr",navAbout:"Oyun hakkında",navFeatures:"Geliştirme planı",navGallery:"Ekran görüntüleri",navDownload:"İndir",status:"Geliştirme aşamasında",headline:"Gökyüzü senin savaş alanın",btnGallery:"Ekran görüntülerini gör",btnDownload:"Oyunu edin",aboutTitle:"Oyun hakkında",progressTitle:"Tahmini geliştirme durumu",progressValue:"%40",featuresTitle:"Geliştirme yol haritası",planned:"Planlandı",galleryTitle:"Oyun görüntüleri",downloadTitle:"Oyunu indir",apkTitle:"Android sürümü",apkButton:"⬇ Oyunu indir",creatorTitle:"Oyun geliştiricisi",contactTitle:"Öneriler ve iletişim",contactLabel:"İletişim e-postası:",emailButton:"E-posta gönder"};
+const fr={...common,dir:"ltr",navAbout:"À propos",navFeatures:"Développement",navGallery:"Images",navDownload:"Télécharger",status:"En cours de développement",headline:"Le ciel est ton champ de bataille",btnGallery:"Voir les images",btnDownload:"Obtenir le jeu",aboutTitle:"À propos du jeu",progressTitle:"Progression estimée",progressValue:"40 %",featuresTitle:"Feuille de route",planned:"Prévu",galleryTitle:"Images du jeu",downloadTitle:"Télécharger le jeu",apkTitle:"Version Android",apkButton:"⬇ Télécharger le jeu",creatorTitle:"Développeur",contactTitle:"Suggestions et contact",contactLabel:"E-mail de contact :",emailButton:"Envoyer un e-mail"};
+const es={...common,dir:"ltr",navAbout:"Acerca del juego",navFeatures:"Desarrollo",navGallery:"Imágenes",navDownload:"Descargar",status:"En desarrollo",headline:"El cielo es tu campo de batalla",btnGallery:"Ver imágenes",btnDownload:"Obtener el juego",aboutTitle:"Acerca del juego",progressTitle:"Progreso estimado",progressValue:"40 %",featuresTitle:"Hoja de ruta",planned:"Planeado",galleryTitle:"Imágenes del juego",downloadTitle:"Descargar el juego",apkTitle:"Versión Android",apkButton:"⬇ Descargar juego",creatorTitle:"Desarrollador",contactTitle:"Sugerencias y contacto",contactLabel:"Correo de contacto:",emailButton:"Enviar correo"};
+const de={...common,dir:"ltr",navAbout:"Über das Spiel",navFeatures:"Entwicklung",navGallery:"Bilder",navDownload:"Download",status:"In Entwicklung",headline:"Der Himmel ist dein Schlachtfeld",btnGallery:"Bilder ansehen",btnDownload:"Spiel erhalten",aboutTitle:"Über das Spiel",progressTitle:"Geschätzter Fortschritt",progressValue:"40 %",featuresTitle:"Entwicklungsplan",planned:"Geplant",galleryTitle:"Spielbilder",downloadTitle:"Spiel herunterladen",apkTitle:"Android-Version",apkButton:"⬇ Spiel herunterladen",creatorTitle:"Entwickler",contactTitle:"Vorschläge und Kontakt",contactLabel:"Kontakt-E-Mail:",emailButton:"E-Mail senden"};
+const ru={...common,dir:"ltr",navAbout:"Об игре",navFeatures:"Разработка",navGallery:"Изображения",navDownload:"Скачать",status:"В разработке",headline:"Небо — твоё поле боя",btnGallery:"Смотреть изображения",btnDownload:"Получить игру",aboutTitle:"Об игре",progressTitle:"Примерный прогресс",progressValue:"40%",featuresTitle:"План разработки",planned:"Запланировано",galleryTitle:"Изображения игры",downloadTitle:"Скачать игру",apkTitle:"Версия для Android",apkButton:"⬇ Скачать игру",creatorTitle:"Разработчик",contactTitle:"Предложения и связь",contactLabel:"Электронная почта:",emailButton:"Отправить письмо"};
+const zh={...common,dir:"ltr",navAbout:"关于游戏",navFeatures:"开发计划",navGallery:"游戏截图",navDownload:"下载",status:"开发中",headline:"天空就是你的战场",btnGallery:"查看游戏截图",btnDownload:"获取游戏",aboutTitle:"关于游戏",progressTitle:"预计开发进度",progressValue:"40%",featuresTitle:"开发路线图",planned:"计划中",galleryTitle:"游戏截图",downloadTitle:"下载游戏",apkTitle:"Android 版本",apkButton:"⬇ 下载游戏",creatorTitle:"游戏开发者",contactTitle:"建议与联系",contactLabel:"联系邮箱：",emailButton:"发送邮件"};
+const hi={...common,dir:"ltr",navAbout:"गेम के बारे में",navFeatures:"विकास योजना",navGallery:"स्क्रीनशॉट",navDownload:"डाउनलोड",status:"विकास जारी है",headline:"आसमान तुम्हारा युद्धक्षेत्र है",btnGallery:"तस्वीरें देखें",btnDownload:"गेम प्राप्त करें",aboutTitle:"गेम के बारे में",progressTitle:"अनुमानित विकास प्रगति",progressValue:"40%",featuresTitle:"विकास योजना",planned:"योजना में",galleryTitle:"गेम स्क्रीनशॉट",downloadTitle:"गेम डाउनलोड करें",apkTitle:"Android संस्करण",apkButton:"⬇ गेम डाउनलोड करें",creatorTitle:"गेम डेवलपर",contactTitle:"सुझाव और संपर्क",contactLabel:"संपर्क ईमेल:",emailButton:"ईमेल भेजें"};
+const languages={fa,en:{...common,dir:"ltr"},ps,ar,ur,tr,fr,es,de,ru,zh,hi};
+function setLanguage(lang){const t=languages[lang]||languages.fa;document.documentElement.lang=lang;document.documentElement.dir=t.dir||"ltr";document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(t[k])el.textContent=t[k]});document.getElementById("language").value=lang;try{localStorage.setItem("hw-language",lang)}catch(e){}}
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+let saved="fa";try{saved=localStorage.getItem("hw-language")||"fa"}catch(e){}setLanguage(saved);
+</script>
+</body>
+</html>
